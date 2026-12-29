@@ -1,0 +1,61 @@
+# To get started with Dependabot version updates, you'll need to specify which
+# package ecosystems to update and where the package manifests are located.
+# Please see the documentation for all configuration options:
+# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+
+version: 2
+updates:
+  - package-ecosystem: "npm" # See documentation for possible values
+    directory: "/" # Location of package manifests
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "@angular*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "ng*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@ng*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        versions: [">=9.0.0"]
+      - dependency-name: "jest"
+        versions: [">=30.0.0"]
+      - dependency-name: "jest-environment-jsdom"
+        versions: [">=30.0.0"]
+      - dependency-name: "jest-jasmine2"
+        versions: [">=30.0.0"]
+      - dependency-name: "jest-preset-angular"
+        versions: [">=15.0.0"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@typescript-eslint*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Group Angular packages so they are updated together
+      angular:
+        patterns:
+        - "@angular*"
+        update-types:
+        - "minor"
+        - "patch"
+      # Group Jest dependencies together
+      jest:
+        patterns:
+          - "jest*"
+      # Group @typescript-eslint dependencies together
+      typescript-eslint:
+        patterns:
+        - "@typescript-eslint/*"
+  - package-ecosystem: "maven" # See documentation for possible values
+    directory: "/" # Location of package manifests
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Ignore logstash-logback-encoder dependency updates beyond version 7.0
+      - dependency-name: "net.logstash.logback:logstash-logback-encoder"
+        versions: ["[7.0,)"]
+      # Ignore problem-spring-web dependency updates beyond version 0.27.0
+      - dependency-name: "org.zalando:problem-spring-web"
+        versions: ["[0.27.0,)"]
